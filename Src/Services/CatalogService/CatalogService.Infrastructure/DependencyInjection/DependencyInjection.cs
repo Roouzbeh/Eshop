@@ -18,7 +18,12 @@ public static class DependencyInjection
 
         services.AddMassTransit(x =>
         {
-            x.AddConsumer<OrderPlacedConsumer>();
+            x.AddEntityFrameworkOutbox<CatalogDbContext>(o =>
+            {
+                o.UseSqlServer();
+            });
+
+            x.AddConsumer<OrderPlacedConsumer, OrderPlacedConsumerDefinition>();
             x.UsingRabbitMq((ctx, cfg) =>
             {
                 cfg.Host("localhost", "/", h => { h.Username("guest"); h.Password("guest"); });

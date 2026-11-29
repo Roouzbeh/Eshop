@@ -13,7 +13,7 @@ namespace OrderService.Features
                 var messageId = Guid.NewGuid();
                 var evt = new OrderPlacedEvent
                 {
-                    ProductId = Guid.Parse("آیدی محصول تستی"),
+                    ProductId = Guid.Parse("C6CDFB60-5F5D-4B19-A02E-960081E44962"),
                     Quantity = 2
                 };
 
