@@ -1,0 +1,26 @@
+stages:
+- stage-build
+ - stage-deploy
+ -stage-production
+
+build-job-stage:
+  stage:stage-build
+  rules:
+  -if: $CI_COMMIT_BRANCH == "stage"
+  script:
+   -docker login 
+   user
+   pass
+   -docker build
+   docker push
+   tags:
+  - build-stage
+
+  build-job-prodution:
+  stage:stage-production
+  rules:
+  -if: $CI_COMMIT_BRANCH == "production"
+  script:
+  - echo "i am prodution"
+  tags:
+  - build-stage
