@@ -24,6 +24,8 @@ public static class DependencyInjection
             });
 
             x.AddConsumer<OrderPlacedConsumer, OrderPlacedConsumerDefinition>();
+            x.AddConsumer<ReserveStockConsumer, ReserveStockConsumerDefinition>();
+            x.AddConsumer<ReleaseStockConsumer, ReleaseStockConsumerDefinition>();
             x.UsingRabbitMq((ctx, cfg) =>
             {
                 cfg.Host("localhost", "/", h => { h.Username("guest"); h.Password("guest"); });

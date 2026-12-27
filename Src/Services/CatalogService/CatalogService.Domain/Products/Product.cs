@@ -22,6 +22,12 @@ namespace CatalogService.Domain.Product
             Stock -= quantity;
         }
 
+        public void IncreaseStock(int quantity)
+        {
+            if (quantity <= 0) throw new ArgumentOutOfRangeException(nameof(quantity));
+            Stock += quantity;
+        }
+
         public void ResetStock(int stock) => Stock = stock;
     }
 }
